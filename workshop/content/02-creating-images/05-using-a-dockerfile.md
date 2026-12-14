@@ -4,7 +4,7 @@ title: Using a Dockerfile
 
 Creating a container image interactively by running commands in a running container, or from a tarball created from a saved container image have their uses, but the primary way used to create container images is using a `Dockerfile`.
 
-Change location to the `~/greeting-v1` sub directory.
+Change location to the `~/exercises/greeting-v1` sub directory.
 
 ```execute
 cd ~/exercises/greeting-v1

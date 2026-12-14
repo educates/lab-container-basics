@@ -6,7 +6,7 @@ The base images for the Linux distributions are minimal and will be missing vari
 
 Although you strictly only need to install additional system packages that your application needs to run, it is a good idea to include packages for tools you may need when debugging the operation of your application when running in a container.
 
-Change location to the `~/greeting-v3` sub directory.
+Change location to the `~/exercises/greeting-v3` sub directory.
 
 ```execute
 cd ~/exercises/greeting-v3
@@ -30,7 +30,7 @@ COPY hello goodbye /
 CMD [ "/hello" ]
 ```
 
-The `RUN` instruction allows you to run a command in the context of the container being used to create your image. In this case we are using the `apk` package manager for Alpine to install the `findutils`, `procps-ng` and `which` packages. The Alpine base image gets commands such as `find`, `ps` and `which` from `busybox`, which provides cut-down versions of them. These packages replace them with the full versions, with the options you may be used to from other Linux distributions.
+The `RUN` instruction allows you to run a command in the context of the container being used to create your image. In this case we are using the `apk` package manager for Alpine to install the `findutils`, `procps-ng` and `which` packages. The Alpine base image gets commands such as `find`, `ps` and `which` from `busybox`, which provides cut-down versions of them. These packages replace them with the full versions, which have the options you may be used to from other Linux distributions.
 
 Although having basic UNIX utilities available is useful, you don't need to have documentation files for them. If the package manager for the Linux distribution you are using supports it, exclude installation of documentation files. Alpine does this for you, as it puts documentation in separate `-doc` packages, which `apk add` doesn't install unless you ask for them. With Fedora you would get the same result by adding the `--setopt=tsflags=nodocs` option to `dnf install`.
 
@@ -46,7 +46,7 @@ List the layers of the container image created:
 docker history greeting
 ```
 
-You will see that the `RUN` instruction is reflected in the container image as it's own separate layer.
+You will see that the `RUN` instruction is reflected in the container image as its own separate layer.
 
 You can include as many `RUN` instructions as you want in a `Dockerfile`, but be mindful that each will result in a separate layer, and removing temporary files in a new `RUN` instruction which were created in a prior layer doesn't actually reclaim the space they used.
 

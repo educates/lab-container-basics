@@ -22,7 +22,7 @@ Delete the `greeting` image created from the `busybox` image.
 docker rmi greeting
 ```
 
-Change location to the `~/greeting-v2` sub directory.
+Change location to the `~/exercises/greeting-v2` sub directory.
 
 ```execute
 cd ~/exercises/greeting-v2
@@ -50,7 +50,7 @@ Build the image by running:
 
 ```execute
 docker build -t greeting .
-````
+```
 
 The build may take a little bit longer as the `alpine` base image needs to be pulled down, although it is only slightly larger than the more minimal `busybox` base image.
 
