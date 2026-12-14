@@ -25,7 +25,7 @@ You should see output similar to:
 ```
 PID   USER     TIME  COMMAND
     1 root      0:00 sh
-    8 root      0:00 ps
+    7 root      0:00 ps
 ```
 
 Only processes started within the context of the container will be visible. Processes running on the underlying container host are not visible.
@@ -39,10 +39,8 @@ docker ps
 You should see the container you started above running the interactive shell.
 
 ```
-CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS
-            NAMES
-ae576793e3e9        busybox             "sh"                32 seconds ago      Up 31 seconds
-            recursing_leavitt
+CONTAINER ID   IMAGE     COMMAND   CREATED          STATUS          PORTS     NAMES
+5467d94a4fc5   busybox   "sh"      30 seconds ago   Up 30 seconds             awesome_mcclintock
 ```
 
 To access an existing container from the container host and run a command within it, you can use the `docker exec` command. As with `docker run`, if running a command that requires an interactive terminal, use the `-it` options.

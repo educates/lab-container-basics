@@ -1,4 +1,4 @@
 {{ with .Site.Params.registry_host }}
 {{ else }}
-{{- $.Inner | markdownify }}
+{{- $.Page.RenderString (dict "display" "block") $.Inner }}
 {{ end }}

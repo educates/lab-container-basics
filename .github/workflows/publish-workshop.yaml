@@ -12,11 +12,15 @@ jobs:
   publish-workshop:
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: write
+      packages: write
+
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Create release
-        uses: vmware-tanzu-labs/educates-github-actions/publish-workshop@v6
+        uses: educates/educates-github-actions/publish-workshop@v7
         with:
           token: ${{secrets.GITHUB_TOKEN}}

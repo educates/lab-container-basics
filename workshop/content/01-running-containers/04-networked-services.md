@@ -49,5 +49,5 @@ In this case we get an error from the web server as we didn't provide it any fil
 As the container has been detached from the terminal, to stop the container you need to run:
 
 ```execute-2
-docker stop --time 2 httpd
+docker stop --timeout 2 httpd
 ```

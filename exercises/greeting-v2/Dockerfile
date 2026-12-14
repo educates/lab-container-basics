@@ -1,4 +1,4 @@
-FROM fedora:37
+FROM alpine:3.25
 
 COPY hello goodbye /
 

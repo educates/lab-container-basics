@@ -1,7 +1,6 @@
-FROM fedora:37
+FROM alpine:3.25
 
-RUN dnf install -y --setopt=tsflags=nodocs findutils procps which && \
-    dnf clean -y --enablerepo='*' all
+RUN apk add --no-cache findutils procps-ng which
 
 COPY hello goodbye /
 

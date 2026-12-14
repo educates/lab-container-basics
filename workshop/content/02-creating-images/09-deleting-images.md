@@ -35,7 +35,7 @@ docker rmi busybox:latest
 When this is run you will however find that deleting the image will fail with an error similar to the following:
 
 ```
-Error response from daemon: conflict: unable to remove repository reference "busybox:latest" (must force) - container d0e28a571497 is using its referenced image a416a98b71e2
+Error response from daemon: conflict: unable to delete busybox:latest (must be forced) - container a154be43bc20 is using its referenced image a46257e06c82
 ```
 
 This is because there is still a stopped container which used this image:
@@ -65,6 +65,24 @@ docker image prune
 ```
 
 This will prompt you to confirm the action.
+
+```terminal:input
+text: Y
+```
+
+Base images which were only pulled down by `docker build`, such as the `alpine` image used by the later versions of the `greeting` image, don't appear in the output of `docker images`. Their layers are kept in the build cache instead, along with the layers created by your builds. To see how much space the build cache is using, run:
+
+```execute
+docker system df
+```
+
+To delete the build cache, run:
+
+```execute
+docker builder prune
+```
+
+This will also prompt you to confirm the action.
 
 ```terminal:input
 text: Y
