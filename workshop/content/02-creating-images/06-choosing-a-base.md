@@ -9,7 +9,6 @@ For real world applications you will want to choose a more complete base image b
 Popular choices for base images are:
 
 * [Fedora](https://hub.docker.com/_/fedora)
-* [CentOS](https://hub.docker.com/_/centos)
 * [Debian](https://hub.docker.com/_/debian)
 * [Ubuntu](https://hub.docker.com/_/ubuntu)
 * [Alpine](https://hub.docker.com/_/alpine)
