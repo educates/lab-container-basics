@@ -11,14 +11,10 @@ docker ps -a
 Because we have started a number of containers, you should see multiple stopped containers listed.
 
 ```
-CONTAINER ID        IMAGE               COMMAND             CREATED              STATUS
- PORTS               NAMES
-ae576793e3e9        busybox             "sh"                About a minute ago   Exited (0) 16 seconds ago
-                     recursing_leavitt
-e894e7d5790f        busybox:latest      "date"              3 minutes ago        Exited (0) 3 minutes ago
-                     heuristic_bassi
-9d1706a4b51f        busybox:latest      "date"              3 minutes ago        Exited (0) 3 minutes ago
-                     inspiring_banzai
+CONTAINER ID   IMAGE            COMMAND   CREATED          STATUS                      PORTS     NAMES
+5467d94a4fc5   busybox          "sh"      46 seconds ago   Exited (0) 15 seconds ago             awesome_mcclintock
+bbad288ac3ba   busybox:latest   "date"    46 seconds ago   Exited (0) 46 seconds ago             determined_northcutt
+db5813304b1b   busybox:latest   "date"    47 seconds ago   Exited (0) 46 seconds ago             frosty_cohen
 ```
 
 When we ran the containers, we ran them in the foreground, with any output from the containers displayed in the terminal.

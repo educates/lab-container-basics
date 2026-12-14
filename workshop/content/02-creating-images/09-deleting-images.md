@@ -35,7 +35,7 @@ docker rmi busybox:latest
 When this is run you will however find that deleting the image will fail with an error similar to the following:
 
 ```
-Error response from daemon: conflict: unable to remove repository reference "busybox:latest" (must force) - container d0e28a571497 is using its referenced image a416a98b71e2
+Error response from daemon: conflict: unable to delete busybox:latest (must be forced) - container a154be43bc20 is using its referenced image a46257e06c82
 ```
 
 This is because there is still a stopped container which used this image:
