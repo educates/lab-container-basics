@@ -67,7 +67,7 @@ When we added this `RUN` command, you may also have noted that we did not add it
 This order was chosen to take advantage of how caching works when performing builds. To illustrate how caching works, change the contents of the `hello` script by running:
 
 ```execute
-echo 'echo "from Alpine"' >> hello
+sed -i 's/"Hello"/"Hello from Alpine"/' hello
 ```
 
 and run the build again.
@@ -93,7 +93,7 @@ You should see output similar to:
 #3 DONE 0.0s
 
 #4 [internal] load build context
-#4 transferring context: 105B done
+#4 transferring context: 98B done
 #4 DONE 0.0s
 
 #5 [1/3] FROM docker.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
@@ -108,10 +108,10 @@ You should see output similar to:
 
 #8 exporting to image
 #8 exporting layers done
-#8 exporting manifest sha256:85226cf403a67fe2cc85490b42ae3347ce23793f42ada19e3c98d0e5b676655b done
-#8 exporting config sha256:991050dd9b672d7c5f1f84768b327f3049f4f749551d8fbc8a83589852ea5ca3 done
-#8 exporting attestation manifest sha256:e7e197398720691ee90b1e1f38c503520e854246a4c990d691ca60274946ffd0 done
-#8 exporting manifest list sha256:f2ad8fb3eeddd7998178b80f7fad0aa5d2ca8c58480bd575c364db65bc08c0bf done
+#8 exporting manifest sha256:c02e14d3537df03f98ae69cceda932b6f27b5bdfd808c51d6e0230b470bddc94 done
+#8 exporting config sha256:170fc985d6ac01dc8d823032fc1d79eb3326bfac3850bf7a757f23f1fce10c76 done
+#8 exporting attestation manifest sha256:f0914b354ce9b373ec409876d7041b5d66f6dcc63ae3d31ed5dd44dcb684162a done
+#8 exporting manifest list sha256:3950fe226958ff6936fb7ed2cc551b8d71fe9e334899659783e86aed431e00e9 done
 #8 naming to docker.io/library/greeting:latest done
 #8 unpacking to docker.io/library/greeting:latest done
 #8 DONE 0.0s
