@@ -12,9 +12,13 @@ jobs:
   publish-workshop:
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: write
+      packages: write
+
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Create release
         uses: educates/educates-github-actions/publish-workshop@v7
